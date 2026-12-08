@@ -1,0 +1,245 @@
+{
+  "dataset": "eval/endpoint_paths.csv",
+  "n": 50,
+  "model": "all-MiniLM-L6-v2",
+  "embeddings_active": true,
+  "versions": {
+    "python": "3.12.16",
+    "sentence_transformers": "3.3.1",
+    "torch": "2.5.1+cpu"
+  },
+  "accuracy": {
+    "nlp": {
+      "correct": 32,
+      "n": 50,
+      "pct": 64.0
+    },
+    "regex_plain": {
+      "correct": 29,
+      "n": 50,
+      "pct": 58.0
+    },
+    "regex_expanded": {
+      "correct": 32,
+      "n": 50,
+      "pct": 64.0
+    }
+  },
+  "subset_accuracy": {
+    "nlp": {
+      "in_dict": {
+        "correct": 15,
+        "n": 22,
+        "accuracy_pct": 68.2
+      },
+      "not_in_dict": {
+        "correct": 17,
+        "n": 28,
+        "accuracy_pct": 60.7
+      }
+    },
+    "regex_plain": {
+      "in_dict": {
+        "correct": 9,
+        "n": 22,
+        "accuracy_pct": 40.9
+      },
+      "not_in_dict": {
+        "correct": 20,
+        "n": 28,
+        "accuracy_pct": 71.4
+      }
+    },
+    "regex_expanded": {
+      "in_dict": {
+        "correct": 12,
+        "n": 22,
+        "accuracy_pct": 54.5
+      },
+      "not_in_dict": {
+        "correct": 20,
+        "n": 28,
+        "accuracy_pct": 71.4
+      }
+    }
+  },
+  "latency_ms_per_url": {
+    "mean": 9.946,
+    "p95": 12.843,
+    "samples": 250,
+    "claim_under_10ms": false
+  },
+  "per_class": {
+    "nlp": {
+      "n": 50,
+      "accuracy": 0.64,
+      "macro_f1": 0.635,
+      "per_class": {
+        "LOW": {
+          "precision": 0.857,
+          "recall": 0.6,
+          "f1": 0.706,
+          "support": 10
+        },
+        "MEDIUM": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.667,
+          "support": 12
+        },
+        "HIGH": {
+          "precision": 0.556,
+          "recall": 0.417,
+          "f1": 0.476,
+          "support": 12
+        },
+        "CRITICAL": {
+          "precision": 0.9,
+          "recall": 0.562,
+          "f1": 0.692,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "LOW": {
+          "LOW": 6,
+          "MEDIUM": 4,
+          "HIGH": 0,
+          "CRITICAL": 0
+        },
+        "MEDIUM": {
+          "LOW": 0,
+          "MEDIUM": 12,
+          "HIGH": 0,
+          "CRITICAL": 0
+        },
+        "HIGH": {
+          "LOW": 0,
+          "MEDIUM": 6,
+          "HIGH": 5,
+          "CRITICAL": 1
+        },
+        "CRITICAL": {
+          "LOW": 1,
+          "MEDIUM": 2,
+          "HIGH": 4,
+          "CRITICAL": 9
+        }
+      }
+    },
+    "regex_plain": {
+      "n": 50,
+      "accuracy": 0.58,
+      "macro_f1": 0.586,
+      "per_class": {
+        "LOW": {
+          "precision": 0.323,
+          "recall": 1.0,
+          "f1": 0.488,
+          "support": 10
+        },
+        "MEDIUM": {
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "support": 12
+        },
+        "HIGH": {
+          "precision": 1.0,
+          "recall": 0.417,
+          "f1": 0.588,
+          "support": 12
+        },
+        "CRITICAL": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "LOW": {
+          "LOW": 10,
+          "MEDIUM": 0,
+          "HIGH": 0,
+          "CRITICAL": 0
+        },
+        "MEDIUM": {
+          "LOW": 8,
+          "MEDIUM": 4,
+          "HIGH": 0,
+          "CRITICAL": 0
+        },
+        "HIGH": {
+          "LOW": 7,
+          "MEDIUM": 0,
+          "HIGH": 5,
+          "CRITICAL": 0
+        },
+        "CRITICAL": {
+          "LOW": 6,
+          "MEDIUM": 0,
+          "HIGH": 0,
+          "CRITICAL": 10
+        }
+      }
+    },
+    "regex_expanded": {
+      "n": 50,
+      "accuracy": 0.64,
+      "macro_f1": 0.641,
+      "per_class": {
+        "LOW": {
+          "precision": 0.37,
+          "recall": 1.0,
+          "f1": 0.541,
+          "support": 10
+        },
+        "MEDIUM": {
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "support": 12
+        },
+        "HIGH": {
+          "precision": 1.0,
+          "recall": 0.583,
+          "f1": 0.737,
+          "support": 12
+        },
+        "CRITICAL": {
+          "precision": 0.917,
+          "recall": 0.688,
+          "f1": 0.786,
+          "support": 16
+        }
+      },
+      "confusion": {
+        "LOW": {
+          "LOW": 10,
+          "MEDIUM": 0,
+          "HIGH": 0,
+          "CRITICAL": 0
+        },
+        "MEDIUM": {
+          "LOW": 7,
+          "MEDIUM": 4,
+          "HIGH": 0,
+          "CRITICAL": 1
+        },
+        "HIGH": {
+          "LOW": 5,
+          "MEDIUM": 0,
+          "HIGH": 7,
+          "CRITICAL": 0
+        },
+        "CRITICAL": {
+          "LOW": 5,
+          "MEDIUM": 0,
+          "HIGH": 0,
+          "CRITICAL": 11
+        }
+      }
+    }
+  }
+}
