@@ -209,8 +209,8 @@ def raw_tokens(path: str) -> list[str]:
 def _tokenize(path: str, extra_expansions: dict[str, str] | None = None) -> list[str]:
     """Split a URL path into normalized, abbreviation-expanded tokens.
 
-    ``extra_expansions`` (e.g. produced by an LLM) take priority over the
-    built-in abbreviation table; unknown tokens pass through unchanged.
+    ``extra_expansions`` (an optional caller-supplied map) take priority over
+    the built-in abbreviation table; unknown tokens pass through unchanged.
     """
     extra = extra_expansions or {}
     tokens: list[str] = []
@@ -267,9 +267,9 @@ class SensitivityClassifier:
     ) -> ClassificationResult:
         """Return class + confidence + explainable reasons for a path.
 
-        ``extra_expansions`` is an optional {token: full_form} map (e.g. from an
-        LLM) applied before keyword matching; without it the built-in
-        abbreviation table is used.
+        ``extra_expansions`` is an optional {token: full_form} map applied
+        before keyword matching; without it the built-in abbreviation table is
+        used.
         """
         tokens = set(_tokenize(path, extra_expansions))
 

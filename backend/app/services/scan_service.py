@@ -35,7 +35,6 @@ def scan_options() -> dict[str, Any]:
         "request_timeout": settings.REQUEST_TIMEOUT,
         "max_response_size": settings.MAX_RESPONSE_SIZE,
         "rate_limit_probe_count": settings.RATE_LIMIT_PROBE_COUNT,
-        "llm_enabled": settings.LLM_ENABLED,
     }
 
 
