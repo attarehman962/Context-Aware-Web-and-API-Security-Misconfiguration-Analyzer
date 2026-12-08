@@ -1,6 +1,6 @@
 [project]
 name = "cawasma-backend"
-version = "1.0.0"
+version = "0.3.0"
 description = "CAWASMA — context-aware web & API security misconfiguration analyzer (backend)"
 requires-python = ">=3.12,<3.13"
 dependencies = [
