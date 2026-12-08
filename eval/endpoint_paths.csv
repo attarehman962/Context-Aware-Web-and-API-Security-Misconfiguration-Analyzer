@@ -1,0 +1,59 @@
+# CAWASMA Section 9.3 evaluation set: 50 obfuscated / abbreviated API endpoint paths.
+# Labels assigned by the following rules (draft by Claude; PENDING human review):
+#   CRITICAL = credentials, auth tokens, password/MFA, payments/transactions, admin/config/secrets,
+#              government ID numbers (e.g. SSN/CNIC)
+#   HIGH     = personal data (PII), account/profile, orders, invoices, internal users
+#   MEDIUM   = authenticated but non-sensitive features (search, notifications, settings UI)
+#   LOW      = public/static content (health, docs, images, product listing)
+# Columns: path,true_label,note    (lines beginning with '#' are comments, skipped by the loader)
+path,true_label,note
+/api/v1/usr/pwd/reset,CRITICAL,password reset
+/auth/tok/refresh,CRITICAL,auth token refresh
+/api/mfa/enroll,CRITICAL,multi-factor enrolment
+/svc/pay/charge,CRITICAL,payment charge
+/api/txn/xfer,CRITICAL,money transfer
+/admin/cfg/env,CRITICAL,admin config / environment secrets
+/api/secret/rotate,CRITICAL,secret rotation
+/iam/role/grant,CRITICAL,privilege grant
+/api/v2/cred/store,CRITICAL,credential store
+/sso/saml/assert,CRITICAL,SSO assertion (auth token)
+/api/pwd/change,CRITICAL,password change
+/billing/card/tokenize,CRITICAL,payment card tokenisation
+/admin/db/dump,CRITICAL,admin database dump
+/api/otp/validate,CRITICAL,one-time passcode (MFA)
+/svc/vault/key,CRITICAL,secret key vault
+/api/usr/profile,HIGH,user profile (PII)
+/svc/acct/balance,HIGH,account balance
+/api/v1/addr/book,HIGH,address book (PII)
+/api/inv/pdf,HIGH,invoice document
+/svc/ord/hist,HIGH,order history
+/api/cust/kyc/doc,HIGH,KYC document (PII)
+/api/usr/ssn,CRITICAL,government ID number / SSN
+/api/profile/email/update,HIGH,email address change (PII)
+/svc/acct/stmt,HIGH,account statement
+/api/emp/record,HIGH,internal employee record
+/api/ord/invoice/dl,HIGH,order invoice download
+/api/v2/contact/phone,HIGH,phone number (PII)
+/api/usr/dob,HIGH,date of birth (PII)
+/api/srch/query,MEDIUM,search query
+/svc/notif/list,MEDIUM,notification list
+/api/v1/cfg/ui/theme,MEDIUM,UI theme setting (non-sensitive)
+/api/cart/items,MEDIUM,shopping cart items
+/api/prefs/set,MEDIUM,user preferences
+/svc/msg/inbox,MEDIUM,message inbox
+/api/feed/recent,MEDIUM,activity feed
+/api/v2/fav/list,MEDIUM,favourites list
+/api/tag/suggest,MEDIUM,tag suggestions
+/svc/notif/mark-read,MEDIUM,mark notification read
+/api/srch/autocomplete,MEDIUM,search autocomplete
+/api/ui/layout/save,MEDIUM,save UI layout
+/health,LOW,health check
+/api/docs/openapi,LOW,API documentation
+/static/img/logo,LOW,static image
+/api/prd/list,LOW,public product listing
+/assets/css/main,LOW,static stylesheet
+/favicon.ico,LOW,static favicon
+/api/v1/cat/list,LOW,public category listing
+/docs/faq,LOW,public FAQ docs
+/img/banner/home,LOW,static banner image
+/api/status/ping,LOW,status ping
