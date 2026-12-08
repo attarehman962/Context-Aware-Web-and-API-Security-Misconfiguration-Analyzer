@@ -44,7 +44,7 @@ from app.core.contracts import BodySignal, EndpointInfo, SensitivityClass
 from app.core.crawler import Crawler, DiscoveredEndpoint
 from app.core.cvss import compute_score, score_finding
 from app.core.engine import HttpEngine, HttpResult
-from app.core.sensitivity import get_classifier, raw_tokens
+from app.core.sensitivity import get_classifier
 from app.core.tls import TlsProbe, probe_tls
 from app.db.models.enums import (
     ContextClass,
@@ -52,7 +52,6 @@ from app.db.models.enums import (
     SameSite,
     Severity,
 )
-from app.services.llm import get_llm_client
 from app.utils.logging import get_logger
 from app.utils.redaction import redact_headers
 
@@ -358,7 +357,6 @@ async def _analyse_endpoint(
     ep_index: int,
     *,
     classifier: Any,
-    llm: Any,
     ml_classify: Any,
     tls: TlsProbe | None,
     probe: bool,
@@ -368,10 +366,7 @@ async def _analyse_endpoint(
     """GET one endpoint (usually a cache hit: the crawler fetched it), classify it,
     run its probes and every check; return its analysis and findings."""
     result = await engine.fetch(de.url, method="GET")
-    expansions = None
-    if llm is not None:
-        expansions = await llm.expand_abbreviations(raw_tokens(de.path))
-    cls = classifier.classify(de.path, extra_expansions=expansions)
+    cls = classifier.classify(de.path)
     info = EndpointInfo(
         url=de.url,
         path=de.path,
@@ -526,7 +521,6 @@ async def run_pipeline(
     with clock("setup"):  # classifiers (ML models load once per process)
         classifier = get_classifier()
         ml_classify = _ml_classifier()
-    llm = get_llm_client()  # None unless LLM_ENABLED + API key configured
 
     await report("initializing", 2, "Preparing scan", {})
     spec_registry.load_implementations()
@@ -615,7 +609,6 @@ async def run_pipeline(
                     de,
                     ep_index,
                     classifier=classifier,
-                    llm=llm,
                     ml_classify=ml_classify,
                     tls=tls,
                     probe=probe,

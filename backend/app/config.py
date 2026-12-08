@@ -97,15 +97,6 @@ class Settings(BaseSettings):
     # repo's config/ dir; in Docker that resolves to /config (mounted).
     CONFIG_DIR: str = str(Path(__file__).resolve().parents[2] / "config")
 
-    # Optional LLM (never required for core scanning)
-    # Used by the NLP classifier to expand URL abbreviations (usr -> user).
-    # When disabled or no key is set, the built-in abbreviation table is used.
-    OPENAI_API_KEY: str | None = None
-    ANTHROPIC_API_KEY: str | None = None
-    LLM_ENABLED: bool = False
-    LLM_PROVIDER: Literal["openai", "anthropic"] = "anthropic"
-    LLM_MODEL: str = ""  # blank -> provider default
-
     # Derived helpers
     @property
     def allowed_internal_hosts(self) -> frozenset[str]:

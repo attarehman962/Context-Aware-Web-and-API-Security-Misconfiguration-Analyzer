@@ -12,8 +12,8 @@ are the data and scoring references.
 1. Each of the 58 checks carries a fixed **CVSS v3.1 base vector** and base score
    (`backend/app/core/checks/catalog.py`). These are never invented per scan.
 2. Each endpoint gets a **sensitivity class** (CRITICAL/HIGH/MEDIUM/LOW) from NLP
-   over its URL path (`core/sensitivity.py`, optional LLM abbreviation expansion
-   in `services/llm.py`).
+   over its URL path (`core/sensitivity.py`, keyword families + a built-in
+   abbreviation table, with optional sentence-transformer embeddings).
 3. Each response body is scanned for **sensitive-data signals**: credentials, PII,
    financial data, internal IPs (`core/body_classifier.py`, redacted evidence).
 4. The base score is **recomputed through CVSS v3.1 environmental metrics**
