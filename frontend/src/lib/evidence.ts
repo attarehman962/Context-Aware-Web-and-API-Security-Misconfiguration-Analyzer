@@ -1,3 +1,11 @@
+/**
+ * Turns a finding's stored evidence into something readable. The scanner does
+ * not keep raw HTTP exchanges; it stores the endpoint's method, status,
+ * content type, security headers and cookie metadata (never values) plus a
+ * redacted body excerpt. The snippet below is rebuilt from those, so it is
+ * labelled as such in the UI.
+ */
+
 import type { CookieMeta, EndpointDetail, Finding } from "./api-types";
 
 /** Evidence keys shown elsewhere (text as the summary, excerpt in the snippet). */

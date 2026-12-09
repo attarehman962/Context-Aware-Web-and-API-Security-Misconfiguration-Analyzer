@@ -1,3 +1,10 @@
+/**
+ * Environment access for the frontend. Read env vars only through here.
+ *
+ * NEXT_PUBLIC_* values are inlined at build time, so they must be referenced
+ * as literal `process.env.NEXT_PUBLIC_...` expressions (no destructuring).
+ */
+
 const DEFAULT_API_URL = "http://localhost:8000";
 
 function trimSlash(url: string): string {

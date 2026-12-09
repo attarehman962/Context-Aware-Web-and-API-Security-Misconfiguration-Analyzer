@@ -1,3 +1,6 @@
+# Ground truth for dvwa: starter list from the official docs, checked against a
+# passive observation of the pinned image. Every entry stays 'unverified'
+# until confirmed by hand. check_ids come from config/checks.yaml.
 target: dvwa
 base_url: http://dvwa:80
 status: starter-unverified

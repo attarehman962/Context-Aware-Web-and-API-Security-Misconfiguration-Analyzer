@@ -1,3 +1,17 @@
+/**
+ * The one-line "score story" of a finding: how context moved its score from
+ * the official CVSS base score to CAWASMA's context-aware score, and why.
+ *
+ * For checks scored with CVSS environmental metrics (`final_vector` set) the
+ * reasons come from `score_reasons`, which the backend writes as e.g.
+ *   ["sensitivity:HIGH", "signal:CREDENTIALS",
+ *    "CR:H<-sensitivity:HIGH+signal:CREDENTIALS", ..., "base:5.3",
+ *    "environmental:7.1"]
+ * Only the class and signals that set a requirement (`X:Y<-sources`) are
+ * named. Checks still on the interim formula (`final_vector` null) have no
+ * reasons, so their endpoint class and signals are named instead.
+ */
+
 import type { BodySignal, Finding, SensitivityClass } from "./api-types";
 import { SENSITIVITY, SIGNALS, joinWords } from "./context";
 

@@ -1,3 +1,14 @@
+# CAWASMA development stack: api (FastAPI) + worker (Celery) + postgres + redis.
+#
+#   make up                 # or: docker compose up -d --build
+#   curl localhost:8000/health
+#
+# The api container runs `alembic upgrade head` before serving. Configuration
+# comes from .env (optional; copy .env.example). Container-to-container URLs
+# are set below so .env can keep host-side values for local tooling.
+#
+# Evaluation targets (Asim) live in docker-compose.eval.yml on their own network.
+
 name: cawasma
 
 # One backend image, built once by `api`; worker (and demo-target in the demo

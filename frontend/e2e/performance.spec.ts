@@ -1,3 +1,6 @@
+// The results page stays smooth with a large scan: the mock's 600-finding
+// scan (src/mocks/large-scan.ts). Budgets are generous for a CI runner;
+// they catch regressions such as un-virtualising the list, not milliseconds.
 import { expect, test, type Page } from "@playwright/test";
 
 const LARGE = "/scans/55555555-5555-4555-8555-555555555555";

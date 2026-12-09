@@ -1,3 +1,9 @@
+# CAWASMA frontend: production image for the Next.js app (standalone output).
+#
+#   docker build -t cawasma-frontend \
+#     --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 .
+#   docker run -p 3000:3000 -e API_INTERNAL_URL=http://api:8000 cawasma-frontend
+
 ARG NODE_VERSION=22
 
 # ---------------------------------------------------------------- deps

@@ -1,3 +1,5 @@
+/** MSW in the browser: serves the API from fixtures when mock mode is on. */
+
 import { setupWorker } from "msw/browser";
 
 import { handlers } from "./handlers";

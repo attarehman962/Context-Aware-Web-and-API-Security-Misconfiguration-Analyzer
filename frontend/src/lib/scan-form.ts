@@ -1,3 +1,9 @@
+/**
+ * New-scan form rules: target URL validation and mapping API errors back to
+ * form fields. The backend enforces the same rules (docs/api-contract.md,
+ * POST /api/scan); checking here only gives faster, clearer feedback.
+ */
+
 import type { ApiError } from "./api";
 import type { ScanRequest } from "./api-types";
 

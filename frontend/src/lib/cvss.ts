@@ -1,3 +1,13 @@
+/**
+ * CVSS v3.1 vector strings: parsing into metrics, human-readable names, and
+ * the base-vs-context comparison shown in the finding detail. Scores are not
+ * computed here; the API's base_score / final_score are authoritative, and
+ * the FIRST calculator link lets anyone re-check them.
+ *
+ * Reference: CVSS v3.1 Specification, section 6 (Vector String),
+ * https://www.first.org/cvss/v3.1/specification-document
+ */
+
 export type MetricGroup = "base" | "temporal" | "environmental";
 
 interface MetricDef {

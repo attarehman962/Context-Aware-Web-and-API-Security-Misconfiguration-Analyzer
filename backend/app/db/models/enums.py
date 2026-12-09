@@ -49,7 +49,7 @@ class DiscoveryMethod(str, enum.Enum):
 
 
 class FindingCategory(str, enum.Enum):
-    """The seven security-check categories."""
+    """The eight security-check categories."""
 
     HEADERS = "HEADERS"
     COOKIES = "COOKIES"

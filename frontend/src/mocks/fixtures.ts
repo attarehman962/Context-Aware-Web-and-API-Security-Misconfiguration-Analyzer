@@ -1,3 +1,9 @@
+/**
+ * Mock data for MSW. The JSON files in fixtures/ are copies of
+ * docs/examples/ (what the backend's MOCK_API mode returns);
+ * fixtures.test.ts fails if they drift. Refresh them by copying again.
+ */
+
 import type {
   Finding,
   ScanList,

@@ -1,3 +1,9 @@
+// The frontend's definition of done, checked against the real backend: enter
+// a URL, confirm authorisation, watch the scan run, read the ranked report,
+// expand a finding to see why it scored as it did, view history, export.
+// Each item is its own step, so the report says which one failed.
+//
+//   E2E_TARGET_URL=https://demo-target:8443/ npm run test:e2e:real -- definition-of-done
 import { readFile } from "node:fs/promises";
 
 import { expect, test, type Page } from "@playwright/test";

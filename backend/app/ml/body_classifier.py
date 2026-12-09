@@ -1,3 +1,57 @@
+"""Response-body signal classifier (owner: Asim; ML contract 1.1.0).
+
+``analyze(response) -> set[BodySignal]`` is the contract function the engine
+calls (docs/cvss-mapping-contract.md). ``detect(response)`` returns what was
+found: one :class:`Detection` per hit, with its *kind*, the rule that matched
+and **redacted** evidence (``AKIA****WXYZ``). Neither ever returns, logs or
+stores a full secret.
+
+Six kinds, mapped onto the four contract signals (adding signals would change
+the frozen API contract, so the mapping keeps it unchanged):
+
+=============  ===============  ==============================================
+kind           BodySignal       what fires
+=============  ===============  ==============================================
+credential     CREDENTIALS      password fields (JSON, HTML inputs, .env lines),
+                                HTTP Basic credentials, connection strings
+secret_key     CREDENTIALS      AWS keys, private-key PEM blocks, JWTs, vendor
+                                API keys, generic ``*_key``/``*token`` values
+                                that pass an entropy check
+pii            PII              emails, phone numbers, Pakistan CNIC, US SSN,
+                                person names next to personal fields (spaCy)
+financial      FINANCIAL        card numbers (brand prefix + Luhn), IBANs
+                                (ISO 13616 mod-97)
+internal_ip    INTERNAL_IP      RFC 1918, loopback, link-local (v4 and v6)
+stack_trace    (none)           Python/Java/PHP/.NET/Node traces: a disclosure,
+                                not sensitive data, so it raises no CVSS
+                                requirement (check API-004 reports it)
+=============  ===============  ==============================================
+
+Regex first; spaCy NER only to confirm that a value under a name-like key is a
+person, and only when the same object also has a personal field (email,
+phone, address, date of birth, national id). Without spaCy (INSTALL_ML=false)
+that one rule is skipped and everything else works.
+
+Placeholders are ignored, because they are not anybody's data and reporting
+them would raise the score of every documentation page:
+
+* emails at reserved/documentation domains (RFC 2606 / 6761: ``example.*``,
+  ``*.test``, ``*.invalid``, ``*.localhost``) and stock ones such as
+  ``test@test.com``, ``user@domain.com``;
+* payment-provider test cards (``4111 1111 1111 1111``, ``4242...``) and the
+  example IBANs from the ISO/bank documentation;
+* AWS's documentation keys (anything containing ``EXAMPLE``) and template or
+  mask values (``your_api_key``, ``${TOKEN}``, ``<password>``, ``****``,
+  ``changeme``, ``null``, repeated characters);
+* fictional phone numbers (``555-01xx``), repeated or sequential digits, and
+  the ``12345-1234567-1`` style CNIC examples;
+* password fields whose value is a UI label (``"password": "Password"``,
+  ``"Forgot your password?"``): translation files are full of them.
+
+Only text-like content types are scanned (``text/*``, JSON, XML, JavaScript,
+form data, YAML, CSV); bodies with no content type are sniffed and skipped if
+they look binary. At most :data:`MAX_SCAN_CHARS` characters are read.
+"""
 
 from __future__ import annotations
 

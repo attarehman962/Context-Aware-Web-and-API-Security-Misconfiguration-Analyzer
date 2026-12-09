@@ -1,3 +1,8 @@
+// The whole user journey against the real stack and a real evaluation
+// target: new scan -> live status -> results -> filter -> drill-down ->
+// export. Default target: VAmPI behind the eval TLS front, started by
+// scripts/eval-stack.sh. Run with:
+//   E2E_TARGET_URL=https://vampi-tls/ npm run test:e2e:real -- eval-flow
 import { readFile } from "node:fs/promises";
 
 import { expect, test, type Download, type Page } from "@playwright/test";

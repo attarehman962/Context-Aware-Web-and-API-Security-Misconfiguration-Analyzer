@@ -1,3 +1,14 @@
+/**
+ * Typed client for the CAWASMA API contract v1 (docs/api-contract.md).
+ *
+ * Calls never throw: they resolve to an `ApiResult`, either `{ ok: true, data }`
+ * or `{ ok: false, error }`, where `error.kind` says whether the request never
+ * got an answer (`network`), was rejected (`client`, 4xx) or failed on the
+ * server (`server`, 5xx). Show `error.message`; branch on `error.code`.
+ * The one exception: a request cancelled through `signal` rejects with its
+ * AbortError, which TanStack Query expects for cancelled queries.
+ */
+
 import type {
   ApiErrorCode,
   ExportFormat,

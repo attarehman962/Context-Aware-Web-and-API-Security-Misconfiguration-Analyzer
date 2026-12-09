@@ -1,4 +1,19 @@
+"""Async driver that runs one scan end-to-end.
 
+Separated from the Celery task so it can be unit-tested directly (the Celery
+task is a thin ``asyncio.run`` wrapper). Updates the Scan row's status, progress
+and per-stage counts (``progress_detail``), publishes progress to Redis,
+persists the result, and records failures honestly.
+
+* **Cancellation**: ``POST /api/scan/{id}/cancel`` sets ``cancel_requested``;
+  this checks it at every progress step and stops with FAILED "Cancelled".
+* **Timeout**: the pipeline gets ``SCAN_TIMEOUT`` seconds (below the Celery
+  limits), so an over-long scan ends FAILED with a message, not killed silently.
+* **Retries**: loading the scan is left uncaught, so a database that is down
+  when the task starts surfaces to Celery, which retries the task. Once a scan
+  is RUNNING it is never retried (it would scan the target again); a repeated
+  delivery of a finished scan is ignored.
+"""
 
 from __future__ import annotations
 

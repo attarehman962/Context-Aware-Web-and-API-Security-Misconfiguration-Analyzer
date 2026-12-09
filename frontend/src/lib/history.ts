@@ -1,3 +1,11 @@
+/**
+ * Scan history (/history) and re-scan: search, paging, duration, and the
+ * new-scan form link that re-runs a past scan.
+ *
+ * GET /api/scans pages by page/limit but has no search parameter, so the
+ * history page loads every page once and searches and pages on the client.
+ */
+
 import type { ScanOptions, ScanStatus } from "./api-types";
 import { DEFAULT_SCAN_FORM, type ScanFormValues } from "./scan-form";
 

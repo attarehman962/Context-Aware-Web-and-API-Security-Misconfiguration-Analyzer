@@ -1,3 +1,10 @@
+/**
+ * Live scan status (contract 1.3): the Server-Sent Events stream
+ * `GET /api/scan/{scan_id}/events`. Every `status` event's data is the
+ * scan's `ScanStatus`; the stream ends after DONE or FAILED. Pure parts
+ * live here; the hook that owns the EventSource is in use-live-scan.ts.
+ */
+
 import type { ScanStatus } from "./api-types";
 
 export function liveStatusUrl(apiBaseUrl: string, scanId: string): string {

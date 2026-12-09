@@ -1,3 +1,9 @@
+# What other tools' findings mean in CAWASMA check ids (Asim).
+# Used by eval/harness/evaluate.py. A rule mapped to null (or not listed) is
+# kept and reported as "out of scope", never dropped. A tool is only scored on
+# the check ids it can produce here ("coverage").
+
+# OWASP ZAP 2.15.0: alert pluginid -> check_id (baseline = passive rules).
 zap:
   "10035": HDR-001   # Strict-Transport-Security Header Not Set
   "10038": HDR-002   # Content Security Policy (CSP) Header Not Set

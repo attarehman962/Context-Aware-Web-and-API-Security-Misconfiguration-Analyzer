@@ -1,3 +1,7 @@
+# Why each CAWASMA error happened (Asim; checked by hand against the live
+# targets on 2026-10-27). Shown under each check id in eval/results/errors.md.
+# Owner in brackets: who can fix it.
+
 false_positives:
   API-001: >-
     [Atta + Asim] The legacy rule fires on any API-looking endpoint without
