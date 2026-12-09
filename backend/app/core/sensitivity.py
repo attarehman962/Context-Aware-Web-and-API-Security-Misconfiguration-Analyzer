@@ -1,18 +1,3 @@
-"""Endpoint sensitivity classifier.
-
-Design: a **hybrid** classifier.
-
-* A deterministic keyword/token layer produces the *explainable reasons* and a
-  category signal. This is what makes the output defensible in a viva: every
-  classification says *why*.
-* An optional sentence-transformer layer (``all-MiniLM-L6-v2``) adds semantic
-  cosine-similarity to per-class anchor phrases, blended into the confidence.
-
-The embedding model is loaded lazily and is entirely optional: if
-``sentence-transformers`` / ``torch`` are not installed, the classifier falls
-back to the keyword layer alone. The core scanner therefore never depends on a
-GPU or a heavy model download.
-"""
 
 from __future__ import annotations
 
@@ -265,12 +250,7 @@ class SensitivityClassifier:
     def classify(
         self, path: str, extra_expansions: dict[str, str] | None = None
     ) -> ClassificationResult:
-        """Return class + confidence + explainable reasons for a path.
 
-        ``extra_expansions`` is an optional {token: full_form} map applied
-        before keyword matching; without it the built-in abbreviation table is
-        used.
-        """
         tokens = set(_tokenize(path, extra_expansions))
 
         # Keyword layer (authoritative for the reasons)

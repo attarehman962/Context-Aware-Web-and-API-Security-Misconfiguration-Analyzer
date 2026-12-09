@@ -1,9 +1,3 @@
-"""API contract v1 routes (docs/api-contract.md).
-
-With ``MOCK_API=true`` every route here answers from :mod:`app.api.mock`
-without touching the database or the scanner, so the frontend can be built
-before the pipeline is finished.
-"""
 
 from __future__ import annotations
 

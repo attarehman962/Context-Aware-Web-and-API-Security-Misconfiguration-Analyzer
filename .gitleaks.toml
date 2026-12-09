@@ -1,6 +1,3 @@
-# gitleaks config: the default rules, plus the fake values our tests need.
-#   gitleaks git --config .gitleaks.toml .     (history)
-#   gitleaks dir --config .gitleaks.toml backend   (working tree)
 [extend]
 useDefault = true
 

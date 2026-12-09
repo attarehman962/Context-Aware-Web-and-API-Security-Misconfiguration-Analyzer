@@ -1,6 +1,3 @@
-# Ground truth for juice-shop: starter list from the official docs, checked against a
-# passive observation of the pinned image. Every entry stays 'unverified'
-# until confirmed by hand. check_ids come from config/checks.yaml.
 target: juice-shop
 base_url: http://juice-shop:3000
 status: starter-unverified

@@ -1,6 +1,3 @@
-// Accessibility: axe (WCAG 2.1 A/AA) on every page and state, in light and
-// dark mode, plus keyboard and phone-width checks. Runs against the mock
-// build (`npm run test:e2e`), so every page has data.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 

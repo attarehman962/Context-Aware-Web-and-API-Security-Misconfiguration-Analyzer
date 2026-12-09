@@ -1,12 +1,3 @@
-# CAWASMA evaluation targets (owner: Asim).
-#
-# The images are pinned for reproducibility. The evaluation network is internal:
-# no outbound (internet) access, and Docker does not publish host ports for it,
-# so targets are reached from inside the network by service name
-# (http://juice-shop:3000, http://dvwa, http://vampi:5000, http://crapi-web).
-#
-# Start with: make eval-up      Collect endpoints with: make eval-collect
-
 name: cawasma-eval
 
 # CAWASMA's own ALLOWED_INTERNAL_HOSTS (juice-shop, dvwa, vampi, crapi-web)

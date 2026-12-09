@@ -1,6 +1,3 @@
-# CAWASMA developer commands. Run from the repo root.
-#   make up | down | test | lint | migrate | seed | reset
-
 COMPOSE ?= docker compose
 # The whole app: backend services plus the frontend (an opt-in compose profile).
 APP := $(COMPOSE) --profile frontend

@@ -1,6 +1,3 @@
-// The /evaluation page's data: Asim's final tables (eval/results/final),
-// copied in by scripts/sync-eval.mjs, plus the derived views and the one-line
-// takeaways. Every number on the page comes from here; nothing is hand-typed.
 import raw from "@/data/evaluation.json";
 
 export type Tool = "cawasma" | "zap" | "nuclei";

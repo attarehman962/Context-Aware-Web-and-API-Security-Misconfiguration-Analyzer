@@ -1,13 +1,3 @@
-# Attack-chain templates (owner: Asim). Format 1.1: docs/cvss-mapping-contract.md
-# Trigger logic and evidence for the engine: docs/chain-templates.md
-# Validate with: make validate-config (checks ids, scores, composite > members)
-#
-# DRAFT for Asim's review: every vector and justification below is a security
-# judgement to confirm before the engine switches from core/chains.py to this file.
-#
-# A chain fires when, inside one scope unit (endpoint / host / whole target),
-# every group has at least one finding and the context conditions hold. Its
-# score is the CVSS v3.1 base score of composite_cvss_vector (not a multiplier).
 chains_version: 1
 
 chains:

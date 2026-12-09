@@ -1,9 +1,3 @@
-/**
- * Runs once when the Next.js server starts. In mock mode it intercepts the
- * server's own API calls (server components) with the same MSW handlers the
- * browser uses.
- */
-
 import { publicEnv } from "@/lib/env";
 
 export async function register() {

@@ -1,13 +1,3 @@
-/**
- * Simulated scans for mock mode: a scan started with `POST /api/scan` moves
- * QUEUED -> RUNNING -> DONE over `SCAN_DURATION_MS`, then returns the DONE
- * fixture re-addressed to the new scan.
- *
- * The creation time is encoded in the scan id, so a simulated scan survives a
- * page reload and is understood by both the browser worker and the Node
- * server. Only its URL and options live in memory (with defaults as fallback).
- */
-
 import type {
   ProgressDetail,
   ScanOptions,

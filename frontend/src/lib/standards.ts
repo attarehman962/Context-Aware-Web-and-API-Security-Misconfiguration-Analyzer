@@ -1,9 +1,3 @@
-/**
- * Links to the official pages for the standards ids on a finding: OWASP Top
- * 10 2021, OWASP API Security Top 10 2023, and MITRE CWE. Unknown ids get
- * no link rather than a guessed one.
- */
-
 export interface StandardLink {
   id: string;
   name: string | null;

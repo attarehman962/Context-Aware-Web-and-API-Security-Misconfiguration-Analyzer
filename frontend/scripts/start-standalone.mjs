@@ -1,6 +1,3 @@
-// Run the standalone production server locally, as the Docker image does.
-// `next start` is not supported with `output: "standalone"`. Run after
-// `npm run build`; honours PORT (default 3000).
 import { cpSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

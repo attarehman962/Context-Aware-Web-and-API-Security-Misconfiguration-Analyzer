@@ -1,9 +1,3 @@
-/**
- * Test harness for FindingsPanel (used by the *.test.tsx files next to it).
- * The panel is controlled; this holds the view like the URL hook does, and
- * provides a query client for the finding-detail requests.
- */
-
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 

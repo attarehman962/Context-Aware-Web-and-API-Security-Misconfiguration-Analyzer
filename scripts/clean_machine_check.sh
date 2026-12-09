@@ -1,21 +1,4 @@
 #!/usr/bin/env bash
-# Clean-machine check: does CAWASMA come up and scan from a fresh clone, with
-# nothing from this machine? Neelam (or CI) runs it to confirm the stack is
-# reproducible.
-#
-#   scripts/clean_machine_check.sh                 # this repo's origin, current branch
-#   REPO=https://github.com/... REF=main scripts/clean_machine_check.sh
-#   FAST=1 scripts/clean_machine_check.sh          # reuse the Docker build cache
-#   KEEP=1 scripts/clean_machine_check.sh          # leave the stack and clone running
-#
-# Steps: fresh clone -> docker compose build (--pull --no-cache unless FAST=1)
-# -> up (api, worker, postgres, redis, demo HTTPS target) -> migrate (check at
-# head) -> seed -> demo scan through POST /api/scan on the Celery worker ->
-# verify results (scripts/verify_scan.py: ranking, recomputable CVSS vectors,
-# every export format, SSE) -> tear down.
-#
-# Needs only git, docker (with compose v2) and curl. It runs as its own compose
-# project on its own ports and image tag, so a developer's stack is untouched.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

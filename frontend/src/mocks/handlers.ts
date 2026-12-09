@@ -1,14 +1,3 @@
-/**
- * MSW request handlers for the contract v1 routes (docs/api-contract.md).
- *
- * They mirror the backend's MOCK_API mode: the fixed example scans by id, the
- * same validation (422) and HTTPS rule (400), 404 for unknown ids. In
- * addition, `POST /api/scan` starts a simulated scan (see scenario.ts) so the
- * progress view can be built against a scan that actually moves.
- *
- * Paths match on any origin (`*`), so they work whatever the API base URL is.
- */
-
 import { http, HttpResponse, sse } from "msw";
 
 import type {

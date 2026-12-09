@@ -1,16 +1,3 @@
-# Vertical-slice demo: the dev stack plus a local HTTPS target that has every
-# security header except HSTS (backend/scripts/demo_target.py).
-#
-#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
-#
-# Scan target URL: https://demo-target:8443/   (as the api container sees it)
-#
-# The target generates a throwaway CA at start-up and writes only the CA
-# certificate to the demo-certs volume; the api trusts it via SCAN_CA_BUNDLE,
-# so certificate verification stays on. ALLOWED_INTERNAL_HOSTS lets exactly
-# this hostname resolve to its private Docker address. Never set either of
-# these in .env.
-
 services:
   demo-target:
     image: cawasma-backend:${CAWASMA_IMAGE_TAG:-dev}      # built by api

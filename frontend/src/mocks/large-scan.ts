@@ -1,10 +1,3 @@
-/**
- * Mock-only scan with many findings, for checking that the results page
- * stays smooth (virtualised list, filters) at 500+ findings. Deterministic:
- * the same id always gives the same findings. Not part of the contract
- * examples.
- */
-
 import type { Finding, ScanResults, Severity } from "@/lib/api-types";
 import { severityFromScore } from "@/lib/severity";
 

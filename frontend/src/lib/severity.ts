@@ -1,15 +1,3 @@
-/**
- * Severity levels: label, icon and colour classes in one place. Colour values
- * live in globals.css (`--sev-*`, light and dark); everything that shows a
- * severity reads from here.
- *
- * Keys are the contract's `severity_bucket` values. `INFO` is shown as
- * "None", the CVSS v3.1 name for a 0.0 score.
- *
- * Accessibility: every level has its own icon shape and a text label, so it
- * reads without colour (colour-blind users, greyscale print).
- */
-
 import {
   CircleAlert,
   CircleArrowDown,

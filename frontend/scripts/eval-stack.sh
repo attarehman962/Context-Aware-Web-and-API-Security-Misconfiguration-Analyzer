@@ -1,14 +1,4 @@
 #!/usr/bin/env bash
-# Starts what the full end-to-end test (e2e/eval-flow.spec.ts) scans against:
-# the VAmPI evaluation target behind the eval TLS front, and CAWASMA (api +
-# Celery worker) joined to the eval network, the way eval/harness/run_all.py
-# does it. Run from the repository root; needs Docker and Python with the
-# `cryptography` package.
-#
-#   bash frontend/scripts/eval-stack.sh          # start
-#   bash frontend/scripts/eval-stack.sh down     # stop and remove
-#
-# Then: cd frontend && E2E_TARGET_URL=https://vampi-tls/ npm run test:e2e:real -- eval-flow
 set -euo pipefail
 
 EVAL=(docker compose -f docker-compose.eval.yml)

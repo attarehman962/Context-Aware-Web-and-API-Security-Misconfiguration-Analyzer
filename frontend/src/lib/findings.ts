@@ -1,13 +1,3 @@
-/**
- * Findings view logic for /scans/[id]: ranking by context-aware or base
- * score, filters, and their URL query form. Pure functions; the components
- * only render what these return.
- *
- * Ranking by base score shows each check's official CVSS v3.1 order;
- * ranking by final score shows CAWASMA's context-aware order. Comparing the
- * two is the project's main idea, so both ranks are kept on every row.
- */
-
 import type { Finding, Severity } from "./api-types";
 import { SEVERITY_ORDER, severityFromScore } from "./severity";
 

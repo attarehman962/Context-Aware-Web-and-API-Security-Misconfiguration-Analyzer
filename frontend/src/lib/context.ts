@@ -1,9 +1,3 @@
-/**
- * Words for CAWASMA's context: endpoint sensitivity classes and response
- * body signals, as defined in docs/cvss-mapping.md (the source of the
- * CR/IR/AR mapping in config/cvss_mapping.yaml).
- */
-
 import type { BodySignal, SensitivityClass } from "./api-types";
 
 export const SENSITIVITY: Record<

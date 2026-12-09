@@ -1,9 +1,3 @@
-/**
- * TanStack Query setup. The API client returns `ApiResult`s; queries need a
- * thrown error to enter their error state, so `unwrap` turns a failed result
- * into an `ApiRequestError` that still carries the typed `ApiError`.
- */
-
 import { QueryClient } from "@tanstack/react-query";
 
 import type { ApiError, ApiResult } from "./api";

@@ -1,8 +1,3 @@
-# CAWASMA backend image (api + worker).
-# Build context is ./backend. Includes WeasyPrint's native dependencies
-# (cairo/pango/gdk-pixbuf) so PDF report generation works out of the box.
-# Pinned by tag and digest, like every other input of the build: a clean machine
-# builds what CI tested (constraints.txt pins every Python package).
 FROM python:3.12.16-slim-trixie@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
 
 # INSTALL_ML=false skips torch/sentence-transformers/spaCy (~1 GB, slow build);

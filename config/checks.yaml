@@ -1,5 +1,3 @@
-# CAWASMA check specifications (owner: Asim). Format: docs/check-spec-format.md
-# Validate with: make validate-checks
 spec_version: 1
 
 checks:

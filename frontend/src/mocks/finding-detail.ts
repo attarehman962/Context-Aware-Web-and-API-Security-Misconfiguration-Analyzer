@@ -1,11 +1,3 @@
-/**
- * Mock GET /api/results/{scan_id}/findings/{finding_id} (contract 1.2): a
- * finding plus its endpoint, check text and chains, in the shape the real
- * route returns (backend contract_service.get_finding_detail). Endpoint
- * details are plausible values for the example site; the sensitivity
- * reasons are the real classifier's wording (backend core/sensitivity.py).
- */
-
 import type {
   CookieMeta,
   EndpointDetail,

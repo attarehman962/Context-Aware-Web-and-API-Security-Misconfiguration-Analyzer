@@ -1,5 +1,3 @@
-// The demo flow, recorded as a video, with a screenshot at each step for the
-// README and the report. Run with `npm run demo:record` (playwright.demo.config.ts).
 import { copyFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 

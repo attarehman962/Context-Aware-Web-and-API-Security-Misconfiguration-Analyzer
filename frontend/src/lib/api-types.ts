@@ -1,12 +1,3 @@
-/**
- * Friendly names for the API contract v1 types (docs/api-contract.md).
- *
- * The shapes come from `api-schema.ts`, generated from docs/openapi.json with
- * `npm run gen:api`. Never edit that file by hand; regenerate it after the
- * backend runs `make openapi`. Field names are the contract's (`check_id`,
- * `final_score`, ...): don't rename them on the client.
- */
-
 import type { components } from "./api-schema";
 
 type Schemas = components["schemas"];

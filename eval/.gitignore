@@ -1,4 +1,3 @@
-# Generated per run; never committed.
 .cache/
 .run/
 # Raw tool outputs hold the targets' full responses (incl. their demo credentials);

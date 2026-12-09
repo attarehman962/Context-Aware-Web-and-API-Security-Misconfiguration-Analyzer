@@ -1,8 +1,3 @@
-/**
- * WCAG AA check of the severity colours in globals.css, light and dark:
- * text 4.5:1 on its badge background and on the page, fills 3:1 on the page.
- */
-
 import { readFileSync } from "node:fs";
 import path from "node:path";
 

@@ -1,9 +1,3 @@
-/**
- * Report export: the formats on offer and the downloaded file's name. The
- * API names every file cawasma-{scan_id}.{format}; the page names it after
- * the target and date instead, which is what people look for in Downloads.
- */
-
 import type { ExportFormat, ScanStatus } from "./api-types";
 
 export const EXPORT_FORMATS: {

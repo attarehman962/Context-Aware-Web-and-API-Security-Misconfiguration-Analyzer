@@ -1,15 +1,3 @@
-// Copies Asim's final evaluation tables (eval/results/final/*.csv) into
-// src/data/evaluation.json for the /evaluation page. Runs before `dev` and
-// `build`; the JSON is committed because the Docker build context
-// (frontend/) cannot see ../eval. src/data/evaluation.test.ts fails if the
-// committed copy drifts from the CSVs.
-//
-//   node scripts/sync-eval.mjs           # write src/data/evaluation.json
-//   node scripts/sync-eval.mjs --check   # exit 1 if it is out of date
-//
-// The page reads these columns by name. If a CSV's header changes, the sync
-// stops here instead of drawing a wrong chart: update EXPECTED and the page
-// together (and confirm the meaning of new columns with Asim).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

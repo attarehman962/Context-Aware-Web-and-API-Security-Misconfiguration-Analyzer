@@ -1,6 +1,3 @@
-// End to end against the real stack: the UI starts a scan of Atta's demo
-// target, the API scans it, and the results page shows the HSTS finding.
-// Run with `npm run test:e2e:real` (see scripts/e2e-real.mjs).
 import { expect, test } from "@playwright/test";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
